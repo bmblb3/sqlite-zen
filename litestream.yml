@@ -1,0 +1,8 @@
+snapshot:
+  retention: 720h
+
+dbs:
+  - path: ${DEVENV_ROOT}/data.sqlite3
+    replica:
+      type: file
+      path: ${HOME}/backup/${DB_NAME}/data.sqlite3

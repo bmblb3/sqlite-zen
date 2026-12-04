@@ -1,0 +1,17 @@
+services:
+  datasette:
+    image: datasetteproject/datasette:0.65.6
+    user: "1000:100"
+    command: datasette serve --host 0.0.0.0 --port 8080 /data/data.sqlite3
+    volumes:
+      - ${DEVENV_ROOT:?}:/data
+    networks:
+      - traefik_default
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${DB_NAME:?}.rule=Host(`${DB_NAME:?}.localhost`)
+      - traefik.http.services.${DB_NAME:?}.loadbalancer.server.port=8080
+
+networks:
+  traefik_default:
+    external: true
