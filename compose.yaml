@@ -4,7 +4,7 @@ services:
     volumes:
       - ${DEVENV_ROOT:?}:/data
     networks: [ proxy, default ]
-    command: datasette serve --host 0.0.0.0 --port 8080 --static plots:/data/plots /data/data.sqlite3
+    command: datasette serve --host 0.0.0.0 --port 8080 --static plots:/data/plots /data
     labels:
       - traefik.enable=true
       - traefik.docker.network=proxy

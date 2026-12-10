@@ -1,7 +1,12 @@
 # sqlite base
 
-A template for a project built around one SQLite database, `data.sqlite3`: datasette to
-browse it, litestream to back it up to `~/backup/$DB_NAME/`.
+A template for a project built around SQLite databases in the repo root: datasette to
+browse them, litestream to back up `data.sqlite3` to `~/backup/$DB_NAME/`.
+
+Datasette serves every `*.db`, `*.sqlite` and `*.sqlite3` file in the repo root (not
+subfolders), each at `/<file-stem>` (e.g. `data.sqlite3` → `/data`). It scans at startup,
+so restart it (`devenv up`) after creating a new database. Name DuckDB files `*.duckdb`,
+not `*.db`: a non-SQLite file with those extensions stops datasette from starting.
 
 `$DB_NAME` is the repo folder's name; datasette is served at
 `http://$DB_NAME.localhost:8080` through Traefik, on the `traefik_default` Docker network.
