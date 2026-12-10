@@ -6,6 +6,7 @@
   packages = [
     pkgs.litestream
     pkgs.sqlite-utils
+    pkgs.duckdb
   ];
 
   processes.datasette.exec = ''
