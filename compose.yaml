@@ -4,7 +4,10 @@ services:
     volumes:
       - ${DEVENV_ROOT:?}:/data
     networks: [ proxy, default ]
-    command: datasette serve --host 0.0.0.0 --port 8080 --static plots:/data/plots /data
+    command: datasette serve --host 0.0.0.0 --port 8080 --static plots:/data/plots
+      --setting sql_time_limit_ms 60000
+      --setting max_returned_rows 100000000
+      /data
     labels:
       - traefik.enable=true
       - traefik.docker.network=proxy
