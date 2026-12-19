@@ -1,7 +1,3 @@
 .devenv*
-*.sqlite3*
-*.sqlite
-*.sqlite-*
-*.db
-*.db-*
 /.data.sqlite3-litestream
+/data
