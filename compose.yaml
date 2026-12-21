@@ -3,7 +3,7 @@ services:
     image: datasetteproject/datasette:0.65.6
     volumes:
       - ${DEVENV_ROOT:?}/data:/data
-      - ${DEVENV_ROOT:?}/plots:/plots
+      - ${DEVENV_ROOT:?}/pages:/pages
       - ${DEVENV_ROOT:?}/datasette.yaml:/config/metadata.yaml:ro
     networks: [proxy, default]
     command: |
@@ -13,7 +13,7 @@ services:
       --setting sql_time_limit_ms 60000
       --setting max_returned_rows 100000000
       --metadata /config/metadata.yaml
-      --static plots:/plots
+      --static pages:/pages
       /data/data.sqlite3
     labels:
       - traefik.enable=true
