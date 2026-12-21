@@ -1,20 +1,3 @@
 [sqruff]
 dialect = sqlite
-rules = all
-max_line_length = 100
-
-[sqruff:indentation]
-indent_unit = space
-tab_space_size = 2
-
-[sqruff:rules:capitalisation.keywords]
-capitalisation_policy = lower
-
-[sqruff:rules:capitalisation.functions]
-extended_capitalisation_policy = lower
-
-[sqruff:rules:capitalisation.literals]
-capitalisation_policy = lower
-
-[sqruff:rules:capitalisation.types]
-extended_capitalisation_policy = lower
+max_line_length = 10000

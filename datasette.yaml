@@ -1,0 +1,5 @@
+databases:
+  data:
+    tables:
+      currency:
+        label_column: code
