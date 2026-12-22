@@ -2,6 +2,7 @@
 
 {
   env.DB_NAME = builtins.baseNameOf config.devenv.root;
+  env.DATABASE_URL = "sqlite:${config.devenv.root}/data/data.sqlite3";
 
   packages = [
     pkgs.litestream
