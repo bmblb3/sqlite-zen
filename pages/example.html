@@ -1,0 +1,9 @@
+<!doctype html>
+<script type="module">
+import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+
+const sql = "select 1 as x, 1 as y union all select 2, 4 union all select 3, 9";
+const rows = await fetch("/data.json?_shape=array&sql=" + encodeURIComponent(sql)).then(r => r.json());
+
+document.body.append(Plot.lineY(rows, {x: "x", y: "y"}).plot());
+</script>
