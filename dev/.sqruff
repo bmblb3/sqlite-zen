@@ -1,3 +1,0 @@
-[sqruff]
-dialect = sqlite
-max_line_length = 10000
